@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - MusanzeRent</title>
+    <meta name="description" content="Browse rental houses available in Musanze District, Rwanda.">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="loader" class="loader">Loading...</div>
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="/index.html" class="logo">MusanzeRent</a>
+            <ul class="nav-links">
+                <li><a href="/index.html">Home</a></li>
+                <li><a href="/listings.html">Listings</a></li>
+                <li><a href="/about.html">About</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h1>Find Rental Houses in Musanze District</h1>
+            <button class="btn" onclick="window.location.href='listings.html'">Browse Houses</button>
+        </section>
+        <section class="card-container" id="latest-container">
+            <!-- dynamic content -->
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>Contact us: +250 788 000 000 | <a href="https://wa.me/250788000000" target="_blank">WhatsApp</a></p>
+        <p>&copy; <span id="currentYear"></span> MusanzeRent</p>
+    </footer>
+    <script src="/js/main.js"></script>
+    <script>
+        // fetch latest houses
+        fetch('/api/get_latest.php')
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    const container = document.getElementById('latest-container');
+                    data.data.forEach(house => {
+                        const card = document.createElement('div');
+                        card.className = 'card';
+                        card.innerHTML = `
+                            <div class="badge">Available</div>
+                            <img src="${house.image1 || '/uploads/placeholder.png'}" alt="">
+                            <div class="card-content">
+                                <h3>${house.title}</h3>
+                                <p>${Number(house.price).toLocaleString()} RWF/month</p>
+                                <p>${house.sector} | ${house.bedrooms} bedrooms</p>
+                                <a href="house.html?id=${house.id}" class="btn-primary">View Details</a>
+                            </div>`;
+                        container.appendChild(card);
+                    });
+                }
+            });
+    </script>
+</body>
+</html>
